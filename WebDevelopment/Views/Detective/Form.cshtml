@@ -1,18 +1,148 @@
-﻿@model TModel
-
+﻿@model WebDevelopment.Models.DetectiveModel
 @{
-    Layout = null;
+    
+    ViewData["Title"] = "Shadow Access";
 }
 
-<!DOCTYPE html>
+<div class="detective-container">
 
-<html>
-<head>
-    <title>title</title>
-</head>
-<body>
-<div>
-      
+    <div class="detective-card">
+
+        <h2 class="title">
+            <i class="fa-solid fa-user-secret"></i> SHADOW FILES
+        </h2>
+
+        <p class="subtitle">Restricted Investigation Portal</p>
+
+        <form asp-action="Form" method="post">
+
+            <div class="input-group">
+                <i class="fa-solid fa-id-badge"></i>
+                <input type="text" asp-for="Name" placeholder="Agent Name" />
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email" asp-for="Email" placeholder="Secure Email" />
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-fingerprint"></i>
+                <input type="number" asp-for="Code" placeholder="Access Code" />
+            </div>
+
+            <button type="submit" class="detective-btn">
+                <i class="fa-solid fa-door-open"></i> ENTER SYSTEM
+            </button>
+
+        </form>
+
+        <p class="warning">⚠ All activities are monitored.</p>
+
+    </div>
+
 </div>
-</body>
-</html>
+
+<style>
+
+/* FULL SCREEN DARK BACKGROUND */
+.detective-container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+/* LOGIN CARD */
+.detective-card {
+    width: 400px;
+    padding: 40px;
+    border-radius: 15px;
+    background: rgba(0, 0, 0, 0.65);  /* Transparent black */
+    backdrop-filter: blur(8px);       /* Glass effect */
+    border: 1px solid rgba(255, 0, 0, 0.5);
+    box-shadow: 0 0 30px rgba(220, 20, 60, 0.6);
+    text-align: center;
+    color: white;
+}
+
+/* TITLE */
+.title {
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+    color: crimson;
+}
+
+/* SUBTITLE */
+.subtitle {
+    font-size: 13px;
+    margin-bottom: 30px;
+    color: #aaa;
+}
+
+/* INPUT GROUP */
+.input-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+/* ICON INSIDE INPUT */
+.input-group i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: crimson;
+    font-size: 14px;
+}
+
+/* INPUT FIELD */
+.input-group input {
+    width: 100%;
+    padding: 12px 12px 12px 45px;
+    border-radius: 30px;
+    border: 1px solid #333;
+    background: #111;
+    color: white;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+.input-group input:focus {
+    border-color: crimson;
+    box-shadow: 0 0 10px crimson;
+}
+
+/* BUTTON */
+.detective-btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 30px;
+    border: none;
+    font-weight: bold;
+    letter-spacing: 1px;
+    background: crimson;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.detective-btn:hover {
+    background: darkred;
+    box-shadow: 0 0 15px crimson;
+    transform: scale(1.05);
+}
+
+/* WARNING */
+.warning {
+    margin-top: 20px;
+    font-size: 12px;
+    color: #888;
+}
+
+/* FADE ANIMATION */
+@@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+</style>
